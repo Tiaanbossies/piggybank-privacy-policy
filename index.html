@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piggybank &mdash; Privacy Policy</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #111812;
+    --text-muted: #6B7280;
+    --border: #EDEFEA;
+    --accent: #1F8A4C;
+    --accent-chip: #E4F5EA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1412;
+      --text: #F2F5F1;
+      --text-muted: #9AA69E;
+      --border: #28322C;
+      --accent: #3FC876;
+      --accent-chip: #17301F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-chip);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .meta {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0 0 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+  p, li { font-size: 15px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">Piggybank</span>
+  <h1>Privacy Policy</h1>
+  <p class="meta">
+    Draft &mdash; version 1.0. This document is being prepared in line with South Africa's Protection of
+    Personal Information Act (POPIA) and has not yet had formal legal review. It describes what the
+    app actually does today, honestly and specifically, rather than generic boilerplate.
+  </p>
+
+  <h2>What we collect</h2>
+  <p>
+    Your account email and a hashed password (never the password itself &mdash; we use the argon2id
+    hashing algorithm). Financial data you enter or import: bank/investment accounts, transactions,
+    budgets, assets, liabilities, portfolio holdings, TFSA and retirement annuity contributions, and
+    financial goals. If you set it, the day of the month your salary lands, used only to align budget
+    periods to your pay cycle. Records of which version of this policy and the Terms of Service you
+    accepted, and when.
+  </p>
+
+  <h2>Why we collect it</h2>
+  <p>
+    Solely to provide the app's core function: tracking and presenting your personal finances back to
+    you &mdash; net worth, budgets, portfolio performance, and (where enabled) AI-generated insights about
+    your own data. We do not sell your data or use it for advertising.
+  </p>
+
+  <h2>Where it's processed and stored</h2>
+  <p>
+    Your data is stored in a PostgreSQL database on infrastructure we operate directly, not a
+    third-party cloud database service. Two features send limited data to external processors:
+  </p>
+  <ul>
+    <li>
+      <strong>AI chat and insights</strong> (only if enabled on your account): your questions and
+      relevant account context are sent to a self-hosted language model running on our own
+      infrastructure &mdash; not a third-party AI vendor.
+    </li>
+    <li>
+      <strong>CSV import category cleanup</strong>: when you import a bank statement, transaction
+      description text may be sent to Anthropic's Claude API (a US-based AI provider) to suggest
+      consistent category names. This is the one point where data currently leaves South Africa. If
+      you'd rather it didn't, you can categorize imported transactions manually instead.
+    </li>
+  </ul>
+
+  <h2>How long we keep it</h2>
+  <p>
+    Transactions, assets, liabilities, and budgets are permanently deleted when you delete them &mdash;
+    there is no recovery after that. Accounts are deactivated rather than deleted by default, so
+    their transaction history stays intact unless you request full removal. If you delete your user
+    account entirely, all associated data is permanently removed.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Under POPIA, you can ask to see what personal information we hold about you, ask us to correct
+    anything inaccurate, and ask us to delete your account and data. Formal channels for these
+    requests (including an appointed Information Officer) are part of our pre-launch compliance work
+    and not yet finalized &mdash; in the meantime, reach us through your account contact details.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    Sessions use short-lived access tokens kept in memory (never in browser storage) and a longer-lived
+    refresh token in an HttpOnly cookie that JavaScript can't read. All production traffic is served
+    over HTTPS.
+  </p>
+
+  <footer>
+    Piggybank Privacy Policy &mdash; last updated 2026-08-25.
+  </footer>
+</main>
+</body>
+</html>
